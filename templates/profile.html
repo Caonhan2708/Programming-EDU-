@@ -168,8 +168,9 @@
                                 </div>
                                 
                                 <!-- Progress Bar -->
+                                {% set bar_color = 'bg-green-500' if item.percent == 100 else 'bg-blue-600' %}
                                 <div class="h-2 w-full bg-gray-100 rounded-full overflow-hidden">
-                                    <div class="h-full {{ 'bg-green-500' if item.percent == 100 else 'bg-blue-600' }} rounded-full transition-all duration-500" style="width: {{ item.percent }}%"></div>
+                                    <div class="h-full {{ bar_color }} rounded-full transition-all duration-500" data-width="{{ item.percent }}"></div>
                                 </div>
                                 <div class="text-right mt-1">
                                     <small class="text-gray-400 text-xs">Truy cập lần cuối: {{ item.last_accessed.strftime('%d/%m/%Y') if item.last_accessed else 'Chưa học' }}</small>
@@ -190,5 +191,11 @@
             </div>
         </div>
     </main>
+    <script>
+        // Set progress bar widths from data attributes
+        document.querySelectorAll('[data-width]').forEach(el => {
+            el.style.width = el.dataset.width + '%';
+        });
+    </script>
 </body>
 </html>
